@@ -7,17 +7,24 @@ import os
 # Persistent storage for Chroma
 CHROMA_DATA_PATH = "./chroma_db"
 
-# Using a local embedding function from sentence-transformers
-# This requires sentence-transformers package
-embedding_function = embedding_functions.SentenceTransformerEmbeddingFunction(model_name="all-MiniLM-L6-v2")
+# Lazy initialization to avoid startup errors
+_client = None
+_collection = None
+_embedding_function = None
 
-client = chromadb.PersistentClient(path=CHROMA_DATA_PATH)
-collection = client.get_or_create_collection(
-    name="resmi_gazete_articles", 
-    embedding_function=embedding_function
-)
+def get_collection():
+    global _client, _collection, _embedding_function
+    if _collection is None:
+        _embedding_function = embedding_functions.SentenceTransformerEmbeddingFunction(model_name="all-MiniLM-L6-v2")
+        _client = chromadb.PersistentClient(path=CHROMA_DATA_PATH)
+        _collection = _client.get_or_create_collection(
+            name="resmi_gazete_articles", 
+            embedding_function=_embedding_function
+        )
+    return _collection
 
 def add_articles(articles: List[Article]):
+    collection = get_collection()
     ids = [a.link for a in articles]
     documents = [a.title for a in articles]
     metadatas = [{"link": a.link, "date": a.date, "title": a.title} for a in articles]
@@ -30,6 +37,7 @@ def add_articles(articles: List[Article]):
     )
 
 def search_articles(query: str, limit: int = 10):
+    collection = get_collection()
     results = collection.query(
         query_texts=[query],
         n_results=limit

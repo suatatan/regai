@@ -1,9 +1,23 @@
 services:
   app:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: regai_app
     ports:
       - "8080:8000"
     volumes:
-      - ./data:/app/chroma_db
+      - ./chroma_db:/app/chroma_db
+      - ./data:/app/data
       - ./sql_app.db:/app/sql_app.db
-    restart: always
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8000/docs')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+

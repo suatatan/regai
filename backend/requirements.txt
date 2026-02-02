@@ -1,16 +1,30 @@
+# Core Framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# Database
+sqlalchemy==2.0.25
+
+# Authentication
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+bcrypt>=4.0.1
+python-multipart==0.0.6
+
+# Web Scraping
+httpx==0.26.0
+beautifulsoup4==4.12.3
+
+# Data Processing
+pandas==2.1.4
+
+# Vector Store & Embeddings
+chromadb==0.4.22
+sentence-transformers==2.3.1
+
+# PyTorch CPU (lightweight)
 --extra-index-url https://download.pytorch.org/whl/cpu
-fastapi
-uvicorn
-sqlalchemy
-pydantic
-pydantic-settings
-python-jose[cryptography]
-passlib[bcrypt]
-bcrypt<4.0.0
-httpx
-beautifulsoup4
-chromadb
 torch==2.2.1+cpu
-sentence-transformers
-python-multipart
-pandas
+
