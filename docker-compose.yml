@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8000"
+    volumes:
+      - ./data:/app/chroma_db
+      - ./sql_app.db:/app/sql_app.db
+    restart: always

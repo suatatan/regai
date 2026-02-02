@@ -1,0 +1,16 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+pydantic-settings
+python-jose[cryptography]
+passlib[bcrypt]
+bcrypt<4.0.0
+httpx
+beautifulsoup4
+chromadb
+torch==2.2.1+cpu
+sentence-transformers
+python-multipart
+pandas
